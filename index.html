@@ -175,7 +175,7 @@ img { max-width: 100%; }
 .topo { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .topo h1 { font-family: var(--fonte-titulo); font-size: 22px; font-weight: 700; flex: 1; min-width: 0; }
 .topo .marca { font-size: 17px; }
-.icone { width: 40px; height: 40px; flex: 0 0 40px; border: 0; background: transparent; border-radius: var(--raio-p); font-size: 20px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--texto); }
+.icone { width: 44px; height: 44px; flex: 0 0 44px; border: 0; background: transparent; border-radius: var(--raio-p); font-size: 20px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--texto); }
 .icone:active { background: var(--trilho); }
 
 /* cartões e blocos */
@@ -186,6 +186,7 @@ img { max-width: 100%; }
 .cartao.destaque .sub, .cartao.destaque .rotulo { color: var(--heroi-suave); }
 .cartao.destaque .bt.sec, .cartao.destaque .bt.contorno { background: transparent; color: var(--heroi-texto); border: 1px solid var(--heroi-suave); }
 .cartao.destaque .barra { background: var(--heroi-trilho); }
+.cartao.destaque .dica { background: var(--heroi-trilho); color: var(--heroi-texto); }
 .rotulo { font-size: 13px; color: var(--suave); font-weight: 600; }
 .secao { font-family: var(--fonte-titulo); font-weight: 700; font-size: 15px; color: var(--suave); margin-top: 6px; }
 .tit { font-family: var(--fonte-titulo); font-weight: 700; font-size: 17px; }
@@ -212,6 +213,8 @@ img { max-width: 100%; }
 .barra > i { display: block; height: 100%; background: var(--giz); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: 12.5px; padding: 3px 10px; border-radius: var(--raio-p); border: 1px solid var(--trilho); background: transparent; color: var(--texto); }
+.chip.info { border: 0; background: var(--acento-claro); }   /* v0.6.3 (CA2): ficha só de informação, sem borda, fundo tonal */
+a.bt { text-decoration: none; }
 .chip.ok { background: var(--ok-fundo); color: var(--ok); }
 .chip.alerta { background: var(--alerta-fundo); color: var(--alerta); }
 ol.passos, ul.dicas { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
@@ -296,17 +299,34 @@ textarea.entrada { min-height: 80px; resize: vertical; }
 .fases i.ok { background: var(--giz); opacity: .45; }
 .fases i.atual { background: var(--giz); }
 .series { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.series span { min-width: 44px; height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--raio-p); border: 1px solid var(--trilho); font-weight: 600; font-size: 14px; }
-.series .feita { background: var(--trilho); }
-.series .feita.ok { background: var(--ok-fundo); color: var(--ok); border-color: transparent; }
-.series .atual { border: 2px solid var(--acento); color: var(--acento); }
-.seletor { display: flex; align-items: center; justify-content: center; gap: 22px; }
-.seletor .valor { font-family: var(--fonte-titulo); font-size: 56px; font-weight: 700; min-width: 96px; text-align: center; line-height: 1.1; }
+/* v0.6.1 (tela de uso a 2 m): fichas sem cara de botão; a atual em cor cheia; série, meta e relógio do descanso grandes */
+.series span { min-width: 52px; height: 36px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--raio-p); border: 0; background: var(--trilho); font-weight: 600; font-size: 16px; }
+.series span.series-rot { min-width: 0; padding: 0 2px 0 0; background: none; font-size: 14px; color: var(--suave); }
+.series .feita.ok { background: var(--ok-fundo); color: var(--ok); }
+.series .atual { background: var(--acento); color: var(--sobreacento); }
+.series .futura { background: transparent; color: var(--suave); border: 1px dashed var(--trilho); }
+.serie-g { font-family: var(--fonte-titulo); font-size: 26px; font-weight: 700; text-align: center; line-height: 1.1; }
+.serie-g + .sub { margin-top: -8px; }
+.nome-serie { font-size: 28px; }
+.seletor { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: auto; }
+.seletor .valor { font-family: var(--fonte-titulo); font-size: min(104px, 27vw); font-weight: 700; min-width: 0; text-align: center; line-height: 1; }
+.seletor .meta-v { font-family: var(--fonte-titulo); font-size: 44px; font-weight: 700; color: var(--suave); margin-left: -14px; align-self: flex-end; margin-bottom: 10px; }
+.relogio.desc { font-size: min(120px, 31vw); line-height: 1; }
+.desc-rotulo { font-size: 18px; }
+.desc-seguir .sub { font-size: 16px; }
+.bts.baixo { margin-top: auto; }
+.bts.baixo .bt { min-height: 56px; font-size: 17px; }
+.link.centro, .desc-seguir .link { min-height: 44px; }
+@media (max-height: 700px) {
+  .fig-g { height: 130px; }
+  .seletor .valor { font-size: 84px; }
+  .seletor .meta-v { font-size: 36px; margin-bottom: 6px; }
+}
 .seletor button { width: 56px; height: 56px; border-radius: var(--raio-p); border: 2px solid var(--acento); background: transparent; color: var(--acento); font-size: 26px; cursor: pointer; }
 .relogio { font-family: var(--fonte-titulo); font-size: 64px; font-weight: 700; text-align: center; line-height: 1.1; }
 .relogio.contagem { color: var(--alerta); }
 .centro { text-align: center; }
-.unid { font-size: 14px; color: var(--suave); text-align: center; }
+.unid { font-size: 16px; color: var(--suave); text-align: center; }
 .lado { display: inline-block; padding: 4px 12px; border-radius: var(--raio-p); background: var(--acento); color: var(--sobreacento); font-weight: 600; font-size: 13px; }
 
 /* folha inferior (confirmações na própria tela; nunca confirm()) */
@@ -329,7 +349,7 @@ img.capa { object-fit: cover; border-radius: var(--raio-p); }
 .ed-cab > .cresce { flex: 1; min-width: 0; }
 .ed-extra { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--trilho); }
 .ed-extra:first-child { border-top: 0; }
-.icone.mini { width: 34px; height: 34px; flex: 0 0 34px; font-size: 16px; }
+.icone.mini { width: 44px; height: 44px; flex: 0 0 44px; font-size: 16px; }
 .icone:disabled { opacity: .3; cursor: default; }
 .campo-num { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; }
 .chip.alternar { border: 0; cursor: pointer; font-family: inherit; padding: 6px 12px; }
@@ -386,13 +406,20 @@ ul.novidades { padding-left: 20px; display: flex; flex-direction: column; gap: 6
 .grafico .alvo { fill: transparent; cursor: pointer; }
 .valores > summary { cursor: pointer; color: var(--acento); font-size: 13.5px; }
 .valores ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--suave); }
+
+/* v0.6.2 (auditoria de UX, etapa 5): campos com 16 px (o iPhone não dá zoom), série abaixo da meta em âmbar,
+   alvos de toque de 44 px nos segmentados e nos − + */
+.entrada { font-size: 16px; }
+.series .feita.abaixo { background: var(--alerta-fundo); color: var(--alerta); }
+.segmentos button { min-height: 44px; }
+.passo-num button { width: 44px; height: 44px; }
 </style>
 </head>
 <body>
 <script>
 // Versão do app: o build.ps1 troca a linha abaixo pela versão do VERSAO.txt.
 var C = window.Calistenia = window.Calistenia || {};
-C.versao = '0.6.0';
+C.versao = '0.6.3';
 </script>
 <script>
 // Gerado por ferramentas\embute_dados.py a partir de dados\gerado\. Não editar.
@@ -3350,17 +3377,18 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         h('button', { class: 'bt', 'data-t': 'continuar-rascunho', onclick: function () { ui.ir('treino'); } }, 'Continuar o treino')));
   }
 
-  function cartaoProximo(p) {
+  // v0.6.2 (CS7): um botão cheio por vez no Início; sec = outro cartão já tem o botão principal
+  function cartaoProximo(p, sec) {
     const hab = C.bib.hab(p.hab), nv = hab.niveis[p.nivel - 1], est = ui.estado;
     const prog = (est.habilidades[p.hab] && est.habilidades[p.hab].progresso[p.nivel]) || 0;
     return h('div', { class: 'cartao' },
       h('div', { class: 'rotulo' }, 'Próximo treino'),
       h('div', { class: 'linha' }, ui.figura(nv.ex, 'fig-m'),
         h('div', { class: 'cresce' },
-          h('div', { class: 'tit' }, hab.nome + ', nível ' + p.nivel),
+          h('div', { class: 'tit' }, hab.nome + ' · nível ' + p.nivel),
           h('div', { class: 'sub' }, ui.nomeEx(nv.ex) + ' · ' + nv.treino.plano[0].series + ' × ' + ui.qtd(nv.medida, nv.meta) + ' · ' + ui.NOMES.foco[nv.foco].toLowerCase()),
           ui.barra(prog), h('div', { class: 'sub' }, ui.pct(prog) + ' do nível'))),
-      h('button', { class: 'bt largo', 'data-t': 'ver-proximo', onclick: function () { ui.ir('nivel/' + p.hab + '/' + p.nivel); } }, 'Ver treino'));
+      h('button', { class: 'bt largo' + (sec ? ' sec' : ''), 'data-t': 'ver-proximo', onclick: function () { ui.ir('nivel/' + p.hab + '/' + p.nivel); } }, 'Ver treino'));
   }
 
   // Avaliação de nível pendente (some com "Agora não"; continua no menu)
@@ -3375,7 +3403,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         h('button', { class: 'bt sec', 'data-t': 'nivelamento-agora-nao', onclick: function () {
           est.nivelamento.oculto = true; ui.salvar(); ui.render(); ui.avisar('A avaliação continua no menu ☰.');
         } }, 'Deixar para depois'),
-        h('button', { class: 'bt', 'data-t': 'nivelamento-abrir', onclick: function () { ui.ir('nivelamento'); } }, 'Ver avaliação')));
+        h('button', { class: 'bt contorno', 'data-t': 'nivelamento-abrir', onclick: function () { ui.ir('nivelamento'); } }, 'Ver avaliação')));
   }
 
   ui.cartaoHab = function (hab) {
@@ -3394,6 +3422,9 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     const prox = C.progresso.proximo(est);
     const ativas = C.bib.habilidades().filter(function (hb) { return est.habilidades[hb.id]; }).slice(0, 4);
     const ultimo = C.historico.listar(est)[0];
+    // Botão cheio: treino interrompido > Coach com treino hoje (ou ciclo concluído) > próximo treino
+    const stCoach = est.coach ? C.coach.situacao(est, agora) : null;
+    const coachCheio = !rasc && !!stCoach && (stCoach.hoje || stCoach.fim);
     return [
       h('div', { class: 'topo' }, h('h1', { class: 'marca' }, 'Calistenia Livre'),
         h('button', { class: 'icone', 'aria-label': 'Menu', 'data-t': 'menu', onclick: function () { ui.ir('menu'); } }, ui.ic('menu'))),
@@ -3403,11 +3434,10 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
       !C.nivelamento.completo(est) && !est.nivelamento.oculto ? cartaoNivelamento(est) : null,
       C.backup.aviso(est, agora) ? h('div', { class: 'aviso' }, 'Seu último backup está desatualizado. ',
         h('button', { class: 'link', 'data-t': 'ir-backup', onclick: function () { ui.ir('backup'); } }, 'Salvar backup agora')) : null,
-      est.coach ? ui.cartaoCoach(est, agora) : h('div', { class: 'cartao clicavel', 'data-t': 'convite-coach', role: 'button', tabindex: '0', onclick: function () { ui.ir('coach'); },
-          onkeydown: function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ui.ir('coach'); } } },
-        h('div', { class: 'tit' }, 'Coach: plano de 6 semanas'),
-        h('div', { class: 'sub' }, 'Diga quantos dias e quanto tempo tem: o Coach monta os treinos e ajusta cada um pelo que você fez.')),
-      prox ?cartaoProximo(prox) : h('div', { class: 'cartao' }, h('div', { class: 'tit' }, 'Todas as habilidades concluídas!'), h('div', { class: 'sub' }, 'Refaça níveis para manter a forma.')),
+      est.coach ? ui.cartaoCoach(est, agora, !!rasc) : h('div', { class: 'lista' },
+        h('button', { class: 'item', 'data-t': 'convite-coach', onclick: function () { ui.ir('coach'); } },
+          h('div', { class: 'cresce' }, h('div', { class: 'tit' }, 'Coach: plano de 6 semanas')), h('span', { class: 'seta' }, '›'))),
+      prox ? cartaoProximo(prox, !!rasc || coachCheio) : h('div', { class: 'cartao' }, h('div', { class: 'tit' }, 'Todas as habilidades concluídas!'), h('div', { class: 'sub' }, 'Refaça níveis para manter a forma.')),
       h('div', { class: 'entre' }, h('div', { class: 'secao' }, 'Suas habilidades'),
         h('button', { class: 'link', 'data-t': 'ver-habilidades', onclick: function () { ui.ir('habilidades'); } }, 'Ver todas')),
       ativas.length ? h('div', { class: 'grade2' }, ativas.map(ui.cartaoHab))
@@ -3751,12 +3781,13 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     ];
   }
 
+  // v0.6.1: legenda "Séries"; a atual em cor cheia com "agora"; as que faltam tracejadas
   function chipsSeries(p) {
-    return h('div', { class: 'series' }, p.resultados.map(function (r, i) {
-      if (i === p.serie) return h('span', { class: 'atual' }, r && typeof r === 'object' ? ui.serieTxt(r) : '?');
-      if (r == null) return h('span', null, '–');
+    return h('div', { class: 'series' }, [h('span', { class: 'series-rot' }, 'Séries')].concat(p.resultados.map(function (r, i) {
+      if (i === p.serie) return h('span', { class: 'atual' }, r && typeof r === 'object' ? ui.serieTxt(r) : 'agora');
+      if (r == null) return h('span', { class: 'futura' }, '–');
       return h('span', { class: 'feita' + (C.util.valorSerie(r) >= p.meta ? ' ok' : '') }, ui.serieTxt(r));
-    }));
+    })));
   }
 
   // F14 + F15 + F20: série atual
@@ -3798,26 +3829,30 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     const ult = p.ultimo && p.ultimo.length ? p.ultimo.map(ui.serieTxt).join(' · ') : null;
     const iUlt = p.rodada ? p.rodada - 1 : p.serie; // no circuito, o último treino guarda as rodadas
     const ultSerie = p.ultimo && p.ultimo[iUlt] != null ? ui.serieTxt(p.ultimo[iUlt]) : null;
+    // v0.6.1 (tela de uso a 2 m): série em destaque; a meta vai para o seletor ("5 / 6")
     return [
       cab.nos,
-      h('div', { class: 'sub centro' }, teste ? 'Teste ' + (p.item + 1) + ' · ' + rotuloTeste(item)
-        : p.rodada ? 'Rodada ' + p.rodada + ' de ' + p.totalRodadas + ' · exercício ' + (item.bloco + 1) + ' de ' + (p.totalItens / p.totalRodadas)
-          : 'Exercício ' + (p.item + 1) + ' de ' + p.totalItens + ' · série ' + (p.serie + 1) + ' de ' + p.totalSeries),
+      h('div', { class: 'serie-g' }, teste ? 'Teste ' + (p.item + 1) : p.rodada ? 'Rodada ' + p.rodada + ' de ' + p.totalRodadas
+        : 'Série ' + (p.serie + 1) + ' de ' + p.totalSeries),
+      h('div', { class: 'sub centro' }, teste ? rotuloTeste(item)
+        : p.rodada ? 'Exercício ' + (item.bloco + 1) + ' de ' + (p.totalItens / p.totalRodadas)
+          : 'Exercício ' + (p.item + 1) + ' de ' + p.totalItens),
       h('div', { class: 'cartao' },
         ui.figura(p.ex, 'fig-g'),
-        h('div', { class: 'tit-g centro' }, x.nome),
+        h('div', { class: 'tit-g centro nome-serie' }, x.nome),
         h('button', { class: 'link centro', 'data-t': 'como-fazer', onclick: function () { comoFazer(p.ex); } }, 'Ver como fazer'),
         p.unilateral ? h('div', { class: 'centro' }, h('span', { class: 'lado', 'data-t': 'lado' }, p.lado === 'd' ? 'Lado direito' : 'Lado esquerdo')) : null,
         teste ? h('div', { class: 'aviso centro' }, 'Teste de máximo: faça ' + (seg ? 'o máximo de segundos' : 'o máximo de repetições') +
           (p.unilateral ? ' de cada lado' : '') + ' com boa técnica e pare antes de perder a postura ou sentir dor.')
-          : h('div', { class: 'sub centro' }, 'Meta: ' + ui.qtd(p.medida, p.meta) + (p.troca ? ' · exercício trocado' : '')),
+          : p.troca ? h('div', { class: 'sub centro' }, 'Exercício trocado') : null,
         teste || p.rodada ? null : chipsSeries(p),
         cron),
       h('div', { class: 'seletor' },
         h('button', { 'aria-label': 'menos', 'data-t': 'menos', onclick: function () { mudar(-1); } }, '−'),
         valor,
+        teste ? null : h('span', { class: 'meta-v', 'data-t': 'meta' }, '/ ' + p.meta),
         h('button', { 'aria-label': 'mais', 'data-t': 'mais', onclick: function () { mudar(1); } }, '+')),
-      h('div', { class: 'unid' }, seg ? 'segundos sustentados' : 'repetições feitas'),
+      h('div', { class: 'unid' }, (seg ? 'segundos sustentados' : 'repetições feitas') + (teste ? '' : ' / meta')),
       ult ? h('div', { class: 'sub centro' }, 'Último treino: ' + ult + ' · recorde ' + p.recorde + (ultSerie ? ' · supere ' + ultSerie + (p.rodada ? ' nesta rodada' : ' nesta série') : '')) : null,
       h('button', { class: 'bt largo', 'data-t': 'registrar', onclick: function () {
         let v = selecao.valor;
@@ -3835,7 +3870,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
   // F15: descanso com contagem regressiva, bipe nos últimos segundos, pular e +15 s
   function telaDescanso(s, p, cab) {
     const cfg = ui.estado.config;
-    const visor = h('div', { class: 'relogio' }, CR.formatar(p.restante));
+    const visor = h('div', { class: 'relogio desc' }, CR.formatar(p.restante));
     const barra = ui.barra(p.duracao ? p.restante / p.duracao : 0);
     let antes = p.restante;
     ui.tique = function (agora) {
@@ -3849,22 +3884,23 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
       if (r === 0 && !document.getElementById('veu')) agir(C.treino.terminarDescanso); // com folha aberta, espera ela fechar
     };
     const x = C.bib.ex(p.ex);
+    // v0.6.1 (tela de uso a 2 m): relógio grande; "+15 s" e "Pular descanso" no pé da tela
     return [
       cab.nos,
       h('div', { class: 'cartao' },
-        h('div', { class: 'rotulo centro' }, p.fimRodada ? 'Fim da rodada ' + (p.rodada - 1) + ' de ' + p.totalRodadas + ': descanso'
+        h('div', { class: 'rotulo centro desc-rotulo' }, p.fimRodada ? 'Fim da rodada ' + (p.rodada - 1) + ' de ' + p.totalRodadas + ': descanso'
           : p.depoisDeExercicio ? 'Descanso entre exercícios' : 'Descanso entre séries'),
-        visor, barra,
-        h('div', { class: 'bts' },
-          h('button', { class: 'bt sec', 'data-t': 'mais-15', onclick: function () { agir(function (s2, agora) { C.treino.estenderDescanso(s2, 15, agora); }); } }, '+15 s'),
-          h('button', { class: 'bt', 'data-t': 'pular-descanso', onclick: function () { agir(C.treino.terminarDescanso); } }, 'Pular descanso'))),
+        visor, barra),
       h('div', { class: 'secao' }, 'A seguir'),
-      h('div', { class: 'cartao' },
+      h('div', { class: 'cartao desc-seguir' },
         h('div', { class: 'linha' }, ui.figura(p.ex, 'fig-m'),
           h('div', { class: 'cresce' }, h('div', { class: 'tit' }, x.nome),
             h('div', { class: 'sub' }, niv(s) ? 'Teste de máximo · ' + rotuloTeste(s.itens[p.item]) + (p.unilateral ? ' · cada lado' : '')
               : (p.rodada ? 'Rodada ' + p.rodada + ' de ' + p.totalRodadas : 'Série ' + (p.serie + 1) + ' de ' + p.totalSeries) + ' · meta ' + ui.qtd(p.medida, p.meta) + (p.unilateral ? ' cada lado' : '')))),
-        p.depoisDeExercicio && p.serie === 0 && !niv(s) ? h('button', { class: 'link', 'data-t': 'trocar-exercicio', onclick: troca }, 'Trocar exercício') : null)
+        p.depoisDeExercicio && p.serie === 0 && !niv(s) ? h('button', { class: 'link', 'data-t': 'trocar-exercicio', onclick: troca }, 'Trocar exercício') : null),
+      h('div', { class: 'bts baixo' },
+        h('button', { class: 'bt sec', 'data-t': 'mais-15', onclick: function () { agir(function (s2, agora) { C.treino.estenderDescanso(s2, 15, agora); }); } }, '+15 s'),
+        h('button', { class: 'bt', 'data-t': 'pular-descanso', onclick: function () { agir(C.treino.terminarDescanso); } }, 'Pular descanso'))
     ];
   }
 
@@ -3906,6 +3942,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
   }
 
   function tituloOrigem(r) { return ui.tituloOrigem(r.origem); }
+  function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
   ui.milhar = function (n) { return Number(n).toLocaleString('pt-BR'); };
   // ND-07: kcal só com peso informado
   function kcalTxt(r) { return ui.estado.perfil.peso && C.util.numero(r.kcal) ? ' · ' + ui.milhar(r.kcal) + ' kcal' : ''; }
@@ -3918,7 +3955,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
       r.nivelamento ? h('span', { class: 'chip' }, 'avaliação')
         : r.origem.tipo === 'proprio' ? h('span', { class: 'chip' }, 'próprio')
         : r.origem.tipo === 'coach' ? h('span', { class: 'chip' }, 'coach')
-        : r.origem.tipo === 'rotina' || !r.avaliacao ? h('span', { class: 'chip' }, 'rotina')
+        : r.origem.tipo === 'rotina' || !r.avaliacao ? h('span', { class: 'sub' }, 'rotina')
         : r.avaliacao.concluido ? h('span', { class: 'chip ok' }, 'concluído') : h('span', { class: 'chip' }, ui.pct(r.avaliacao.progresso)),
       h('span', { class: 'seta' }, '›'));
   };
@@ -3993,18 +4030,21 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         h('div', { class: 'cresce' }, h('div', { class: 'tit' }, ui.nomeEx(i.ex)), h('div', { class: 'sub' }, sub)),
         cumprido ? h('span', { class: 'chip ok' }, '✓') : null),
       i.pulado ? null : h('div', { class: 'series' }, i.resultados.map(function (v) {
+        // v0.6.2 (CS10): série abaixo da meta com "↓" em âmbar
+        const abaixo = v != null && !i.teste && C.util.valorSerie(v) < i.meta;
+        if (abaixo) return h('span', { class: 'feita abaixo', 'aria-label': ui.serieTxt(v) + ', abaixo da meta de ' + i.meta }, ui.serieTxt(v) + ' ↓');
         return h('span', { class: v == null ? '' : 'feita' + (!i.teste && C.util.valorSerie(v) >= i.meta ? ' ok' : '') }, ui.serieTxt(v));
       })),
       cmp ? h('div', { class: 'chips' },
         cmp.recordeNovo ? h('span', { class: 'chip ok' }, 'Recorde novo: ' + cmp.melhor) : null,
         cmp.superou ? h('span', { class: 'chip ok' }, 'Superou o último treino') : null,
-        cmp.primeiraVez ? h('span', { class: 'chip' }, 'Primeira vez') : null) : null,
+        cmp.primeiraVez ? h('span', { class: 'chip info' }, 'Primeira vez') : null) : null,
       msg ? h('div', { class: 'aviso' }, msg) : null);
   }
 
   function anotacoes(r) {
     let sens = r.sensacao;
-    const nota = h('textarea', { class: 'entrada', maxlength: '500', placeholder: 'Anotações (opcional)', 'data-t': 'nota' }, r.nota || '');
+    const nota = h('textarea', { class: 'entrada', maxlength: '500', placeholder: 'Opcional. Ex.: técnica, dor, o que ajustar', 'aria-label': 'Anotações', 'data-t': 'nota' }, r.nota || '');
     const seg = h('div', { class: 'segmentos' }, C.historico.SENSACOES.map(function (k) {
       const b = h('button', { type: 'button', class: sens === k ? 'on' : '', 'data-t': 'sensacao-' + k, onclick: function () {
         sens = sens === k ? null : k;
@@ -4019,7 +4059,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     }));
     return {
       salvar: function () { C.historico.anotar(ui.estado, r.id, sens, nota.value); ui.salvar(); },
-      nos: [h('div', { class: 'secao' }, 'Como foi o treino?'), seg, nota]
+      nos: [h('div', { class: 'secao' }, 'Como foi o treino?'), seg, h('div', { class: 'campo' }, h('div', { class: 'rot' }, 'Anotações'), nota)]
     };
   }
 
@@ -4031,7 +4071,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     return h('div', { class: 'cartao', 'data-t': 'pedir-peso' },
       h('div', { class: 'tit' }, 'Quer ver as calorias dos treinos?'),
       h('div', { class: 'sub' }, 'Informe seu peso uma vez e o app estima as calorias pela duração e pelo tipo de treino. O peso fica só neste aparelho e pode ser mudado nas Configurações.'),
-      ui.campoPeso(depois),
+      ui.campoPeso(depois, true),
       h('button', { class: 'link', 'data-t': 'peso-agora-nao', onclick: function () { est.perfil.perguntado = true; ui.salvar(); depois(); } }, 'Deixar para depois'));
   }
 
@@ -4045,11 +4085,12 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         : ui.topo('Treino', 'historico'),
       h('div', { class: 'sub', 'data-t': 'resumo-registro' }, tituloOrigem(r) + ' · ' + ui.data(r.data) + ' · ' + ui.duracao(r.duracao) + kcalTxt(r)),
       r.nivelamento ? cartaoNivelamento(r) : r.coach ? ui.cartaoResultadoCoach(r) : r.origem.tipo === 'rotina' || r.origem.tipo === 'proprio' ? cartaoRotina(r) : cartaoNivel(r),
-      modo === 'resultado' ? cartaoPeso(an) : null,
       trilhas.length ? h('div', { class: 'aviso ok' }, 'Trilhas básicas: ' + trilhas.join('; ') + '.') : null,
       h('div', { class: 'secao' }, 'Exercícios'),
       r.itens.map(function (i, k) { return cartaoItem(r, i, k); }),
       an.nos,
+      // v0.6.3 (CA5): o pedido do peso fica no fim do Resultado, antes dos botões finais (Francisco, 09/12)
+      modo === 'resultado' ? cartaoPeso(an) : null,
       h('button', { class: 'bt contorno largo', 'data-t': 'imagem-resultado', onclick: function () { an.salvar(); ui.ir('imagem/' + id + '/' + modo); } }, 'Gerar imagem para compartilhar'),
       modo === 'resultado'
         ? h('button', { class: 'bt largo', 'data-t': 'concluir', onclick: function () { an.salvar(); ui.ir('inicio'); } }, 'Concluir')
@@ -4142,7 +4183,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
       corpo = [
         h('div', { class: 'cartao' },
           navegar('Ano anterior', 'Próximo ano', String(ano), function (d) { ui.ir('historico/ano/' + (ano + d)); }),
-          h('div', { class: 'sub centro' }, t.treinos + ' treino(s) em ' + t.diasComTreino + ' dia(s) · ' + t.descansos + ' de descanso'),
+          h('div', { class: 'sub centro' }, plural(t.treinos, 'treino', 'treinos') + ' em ' + plural(t.diasComTreino, 'dia', 'dias') + ' · ' + t.descansos + ' de descanso'),
           h('div', { class: 'ano-grade' }, t.meses.map(function (m) {
             return h('button', { class: 'mini', 'data-t': 'mini-' + (m.mes + 1), onclick: function () { ui.ir(rotaMes(ano, m.mes)); } },
               h('div', { class: 'mini-tit' }, ui.MESES[m.mes].slice(0, 3) + (m.treinos ? ' · ' + m.treinos : '')),
@@ -4167,7 +4208,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
               });
             })),
           legenda(),
-          h('div', { class: 'sub centro' }, cal.treinos + ' treino(s) em ' + cal.diasComTreino + ' dia(s) neste mês · ' + cal.descansos + ' de descanso · ' + total + ' no total'),
+          h('div', { class: 'sub centro' }, plural(cal.treinos, 'treino', 'treinos') + ' em ' + plural(cal.diasComTreino, 'dia', 'dias') + ' neste mês · ' + cal.descansos + ' de descanso · ' + total + ' no total'),
           h('div', { class: 'sub centro' }, 'Toque num dia para ver os treinos ou marcar o descanso.')),
         doMes.length ? h('div', { class: 'lista' }, doMes.map(ui.itemRegistro)) : h('div', { class: 'vazio' }, 'Nenhum treino neste mês.')];
     }
@@ -4193,7 +4234,13 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     const t = C.estatisticas.totais(est, per === 'tudo' ? null : Date.now() - (+per) * 24 * 3600 * 1000);
     const M = C.estatisticas.MET;
     function caixa(valor, rotulo, dt) {
-      return h('div', { class: 'cartao centro', 'data-t': 'est-' + dt }, h('div', { class: 'numero-grande' }, ui.milhar(valor)), h('div', { class: 'sub' }, rotulo));
+      return h('div', { class: 'cartao centro', 'data-t': 'est-' + dt }, h('div', { class: 'numero-grande' }, typeof valor === 'string' ? valor : ui.milhar(valor)), h('div', { class: 'sub' }, rotulo));
+    }
+    // v0.6.3 (CA3): "4 min 28 s", "5 min", "45 s"
+    function minSeg(s) {
+      s = Math.round(Number(s) || 0);
+      const m = Math.floor(s / 60), r = s % 60;
+      return m ? m + ' min' + (r ? ' ' + r + ' s' : '') : r + ' s';
     }
     const fmt = function (v) { return String(v.valor.toFixed(1)).replace('.', ','); };
     return [
@@ -4206,7 +4253,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         caixa(t.treinos, t.treinos === 1 ? 'treino concluído' : 'treinos concluídos', 'treinos'),
         caixa(t.minutos, 'minutos de treino', 'minutos'),
         caixa(t.repeticoes, 'repetições', 'repeticoes'),
-        caixa(t.segundos, 'segundos em isometria', 'segundos'),
+        caixa(minSeg(t.segundos), 'em isometria', 'segundos'),
         caixa(t.aumentos, 'vezes que superou o treino anterior', 'aumentos'),
         peso ? caixa(t.kcal, 'kcal estimadas', 'kcal') : null),
       peso ? h('div', { class: 'sub' }, 'Calorias = MET × peso × duração, com o peso de ' + ui.peso(peso) + ' e o MET do Compendium de Atividades Físicas de 2024: ' +
@@ -4567,8 +4614,8 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
       h('div', { class: 'tit' }, titulo),
       h('div', { class: 'segmentos' },
         h('button', { type: 'button', class: padrao ? 'on' : '', 'data-t': campo + '-padrao', onclick: function () { t[campo] = null; refazer(); } }, 'Padrão'),
-        h('button', { type: 'button', class: padrao ? '' : 'on', 'data-t': campo + '-proprio', onclick: function () { if (padrao) { t[campo] = emUso; refazer(); } } }, 'Neste treino')),
-      padrao ? h('div', { class: 'sub' }, 'Em uso: ' + emUso + ' s (das Configurações).')
+        h('button', { type: 'button', class: padrao ? '' : 'on', 'data-t': campo + '-proprio', onclick: function () { if (padrao) { t[campo] = emUso; refazer(); } } }, 'Só neste treino')),
+      padrao ? h('div', { class: 'sub' }, 'Em uso: ' + emUso + ' s (padrão das Configurações).')
         : h('div', { class: 'entre' }, h('div', { class: 'sub' }, 'Segundos de pausa'),
           ui.passoNum(t[campo], L[0], L[1], 5, function (v) { t[campo] = v; ed.sujo = true; }, campo, emSeg)));
   }
@@ -4587,7 +4634,11 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     }
     function salvar() {
       const r = P.salvar(ui.estado, t, Date.now());
-      if (!r.ok) { ui.avisar(r.erro); return; }
+      if (!r.ok) {
+        // CS9 (v0.6.2): sem exercício, a linha neutra vira aviso só depois de tentar salvar
+        if (!t.itens.length && !ed.tentou) { ed.tentou = true; ui.manterRolagem = true; ui.render(); }
+        ui.avisar(r.erro); return;
+      }
       ui.salvar(); ui.edicao = null;
       ui.ir('proprio/' + r.treino.id);
       ui.avisar(novo ? 'Treino criado.' : 'Treino salvo.');
@@ -4599,9 +4650,9 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
       ed.t = P.normalizar(t);
       refazer();
     }
-    const nome = h('input', { class: 'entrada', 'data-t': 'nome-treino', maxlength: String(P.LIM.nome), placeholder: 'Nome do treino (ex.: Empurrar em casa)', value: t.nome });
+    const nome = h('input', { class: 'entrada', 'data-t': 'nome-treino', maxlength: String(P.LIM.nome), placeholder: 'ex.: Empurrar em casa', 'aria-label': 'Nome do treino', value: t.nome });
     nome.addEventListener('input', function () { t.nome = nome.value; mudou(); });
-    const notas = h('textarea', { class: 'entrada', 'data-t': 'notas-treino', maxlength: String(P.LIM.notas), placeholder: 'Notas (opcional): objetivo, técnica, variações' });
+    const notas = h('textarea', { class: 'entrada', 'data-t': 'notas-treino', maxlength: String(P.LIM.notas), placeholder: 'Opcional. Ex.: objetivo, técnica, variações', 'aria-label': 'Notas' });
     notas.value = t.notas;
     notas.addEventListener('input', function () { t.notas = notas.value; mudou(); });
     const foto = h('input', { type: 'file', accept: 'image/*', style: 'display:none', 'data-t': 'arquivo-capa' });
@@ -4633,13 +4684,13 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         h('button', { class: 'icone', 'aria-label': 'Voltar', 'data-t': 'voltar', onclick: cancelar }, ui.ic('voltar')),
         h('h1', null, novo ? 'Novo treino' : 'Editar treino')),
       h('div', { class: 'cartao' },
-        t.capa ? h('img', { class: 'capa-g', src: t.capa, alt: '', 'data-t': 'capa' }) : h('div', { class: 'capa-g sem-figura' }, 'sem capa'),
+        t.capa ? h('img', { class: 'capa-g', src: t.capa, alt: '', 'data-t': 'capa' }) : null,
         h('div', { class: 'bts' },
           h('button', { class: 'bt sec', 'data-t': 'capa-escolher', onclick: function () { foto.click(); } }, t.capa ? 'Trocar a foto' : 'Escolher foto'),
           t.capa ? h('button', { class: 'bt sec', 'data-t': 'capa-remover', onclick: function () { t.capa = null; refazer(); } }, 'Tirar a capa') : null),
         h('div', { class: 'sub' }, 'Capa opcional: foto da câmera ou da galeria, até 5 MB. O app recorta e guarda uma cópia reduzida.'),
         foto),
-      h('div', { class: 'campo' }, h('div', { class: 'rot' }, 'Nome'), nome),
+      h('div', { class: 'campo' }, h('div', { class: 'rot' }, 'Nome do treino'), nome),
       h('div', { class: 'campo' }, h('div', { class: 'rot' }, 'Notas'), notas),
       h('div', { class: 'secao' }, 'Foco'),
       segs('foco', [['forca', 'Força'], ['musculo', 'Músculo'], ['resistencia', 'Resistência']], function (v) { t.foco = v; refazer(); }),
@@ -4660,7 +4711,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
           h('div', { class: 'grade2' },
             circ ? null : numero('Séries', i.series, L.series, 1, function (v) { i.series = v; mudou(); }, 'series-' + k),
             numero(seg ? 'Meta (segundos)' : 'Meta (repetições)', i.meta, seg ? L.seg : L.reps, seg ? 5 : 1, function (v) { i.meta = v; mudou(); }, 'meta-' + k)));
-      }) : h('div', { class: 'aviso' }, 'Inclua pelo menos um exercício.'),
+      }) : h('div', { class: ed.tentou ? 'aviso' : 'sub', 'data-t': 'sem-itens' }, 'Inclua pelo menos um exercício.'),
       t.itens.length < L.itens ? h('button', { class: 'bt contorno largo', 'data-t': 'add-itens', onclick: function () { escolher(ed, 'itens', refazer); } }, '+ ' + TITULO_SECAO.itens)
         : h('div', { class: 'sub' }, 'Limite de ' + L.itens + ' exercícios por treino.'),
       extras('aquecimento', 'Aquecimento', 'Sem aquecimento.'),
@@ -4767,14 +4818,15 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
   ui.abrirConfigCoach = function () { cfgTela = null; ui.ir('coach-config'); };
 
   // ---------- Cartão do dia (Coach e Início) ----------
-  ui.cartaoCoach = function (est, agora) {
+  // sec (Início, v0.6.2): outro cartão já tem o botão cheio (treino interrompido)
+  ui.cartaoCoach = function (est, agora, sec) {
     const st = K.situacao(est, agora);
     if (!st) return null;
     if (st.fim) return h('div', { class: 'cartao destaque', 'data-t': 'cartao-coach' },
       h('div', { class: 'rotulo' }, 'Coach'),
       h('div', { class: 'tit' }, 'Ciclo de 6 semanas concluído!'),
       h('div', { class: 'sub' }, 'Veja o resumo e comece as próximas 6 semanas.'),
-      h('button', { class: 'bt largo', 'data-t': 'ver-resumo-coach', onclick: function () { ui.ir('coach'); } }, 'Ver o resumo'));
+      h('button', { class: 'bt largo' + (sec ? ' sec' : ''), 'data-t': 'ver-resumo-coach', onclick: function () { ui.ir('coach'); } }, 'Ver o resumo'));
     const p = st.previa, n = est.coach.config.dias;
     const rotulo = st.hoje ? (st.atraso ? 'Treino de hoje do Coach (estava para ' + diaMes(st.dia - st.atraso * 864e5) + ')' : 'Treino de hoje do Coach')
       : st.feitoHoje ? 'Coach: treino de hoje feito' : 'Coach: hoje é descanso';
@@ -4786,7 +4838,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
           h('div', { class: 'sub' }, 'Semana ' + st.semana + ' de ' + K.SEMANAS + ' · treino ' + st.treino + ' de ' + n + (st.hoje ? '' : ' · ' + quando(st.dia))),
           h('div', { class: 'sub' }, p.plano.length + ' exercícios · ≈ ' + p.minutos + ' min'))),
       dica(K.dicaDoDia(st.indice, p.tipo)),
-      h('button', { class: 'bt largo' + (st.hoje ? '' : ' sec'), 'data-t': 'ver-treino-coach', onclick: function () { ui.ir('coach-treino'); } },
+      h('button', { class: 'bt largo' + (st.hoje && !sec ? '' : ' sec'), 'data-t': 'ver-treino-coach', onclick: function () { ui.ir('coach-treino'); } },
         st.hoje ? 'Ver treino' : 'Ver o próximo treino'));
   };
   // F39 (v0.4): dica do Coach (texto nosso)
@@ -5531,11 +5583,11 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         ui.figura(id, 'fig-g'),
         h('div', { class: 'sub' }, x.nome_en),
         h('div', { class: 'chips' },
-          h('span', { class: 'chip' }, ui.NOMES.dificuldade[x.dificuldade]),
-          h('span', { class: 'chip' }, 'nível geral ' + x.nivel),
-          h('span', { class: 'chip' }, x.medida === 'seg' ? 'em segundos' : 'em repetições'),
-          x.unilateral ? h('span', { class: 'chip' }, 'cada lado') : null,
-          x.equipamento.map(function (q) { return h('span', { class: 'chip' }, ui.NOMES.equipamento[q]); })),
+          h('span', { class: 'chip info' }, ui.NOMES.dificuldade[x.dificuldade]),
+          h('span', { class: 'chip info' }, 'nível geral ' + x.nivel),
+          h('span', { class: 'chip info' }, x.medida === 'seg' ? 'em segundos' : 'em repetições'),
+          x.unilateral ? h('span', { class: 'chip info' }, 'cada lado') : null,
+          x.equipamento.map(function (q) { return h('span', { class: 'chip info' }, ui.NOMES.equipamento[q]); })),
         h('div', { class: 'sub' }, 'Músculos: ' + x.musculos.map(function (m) { return ui.NOMES.musculo[m]; }).join(', ')),
         h('div', null, x.resumo)),
       reg || grafico ? h('div', { class: 'cartao' }, h('div', { class: 'tit' }, 'Seus resultados'),
@@ -5589,9 +5641,9 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
       return h('div', { class: 'opcao', style: 'flex-direction:column;align-items:stretch' },
         h('div', { class: 'tit' }, titulo),
         h('div', { class: 'segmentos' },
-          h('button', { type: 'button', class: usarPlano ? 'on' : '', 'data-t': campo + '-plano', onclick: function () { cfg[campo] = null; gravar(); ui.manterRolagem = true; ui.render(); } }, 'Do plano'),
+          h('button', { type: 'button', class: usarPlano ? 'on' : '', 'data-t': campo + '-plano', onclick: function () { cfg[campo] = null; gravar(); ui.manterRolagem = true; ui.render(); } }, 'Padrão do app'),
           h('button', { type: 'button', class: usarPlano ? '' : 'on', 'data-t': campo + '-proprio', onclick: function () { cfg[campo] = valor; gravar(); ui.manterRolagem = true; ui.render(); } }, 'Valor próprio')),
-        usarPlano ? h('div', { class: 'sub' }, 'Em uso: a pausa de cada treino (' + (campo === 'pausaSerie' ? '90 a 120 s' : '60 a 90 s') + ').')
+        usarPlano ? h('div', { class: 'sub' }, 'Padrão do app: ' + (campo === 'pausaSerie' ? '90 a 120 s' : '60 a 90 s') + ', conforme o exercício.')
           : h('div', { class: 'entre' }, h('div', { class: 'sub' }, 'Segundos de pausa'),
           ui.passoNum(valor, L[campo][0], L[campo][1], 5, function (v) { cfg[campo] = v; gravar(); }, campo, function (v) { return v + ' s'; })));
     }
@@ -5651,7 +5703,7 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         arquivo);
     }
     function campoNome() {
-      const campo = h('input', { class: 'entrada', type: 'text', maxlength: C.estado.MAX_NOME, placeholder: 'Como quer ser chamado', 'data-t': 'nome', value: est.perfil.nome });
+      const campo = h('input', { class: 'entrada', type: 'text', maxlength: C.estado.MAX_NOME, placeholder: 'ex.: Ana', 'data-t': 'nome', 'aria-label': 'Nome', value: est.perfil.nome });
       return h('div', { class: 'linha-campo' }, campo,
         h('button', { class: 'bt', 'data-t': 'salvar-nome', onclick: function () {
           est.perfil.nome = C.estado.normalizarNome(campo.value);
@@ -5667,11 +5719,12 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
     return String(C.estado.pesoNaUnidade(kg, u)).replace('.', ',') + (u === 'lb' ? ' lb' : ' kg');
   };
   // F29/ND-07: campo de peso (pedido uma vez no resultado; muda aqui). Vazio apaga o peso.
-  ui.campoPeso = function (depois) {
+  // rotulo (v0.6.2): "Peso" acima do campo onde o cartão não tem esse título (Resultado)
+  ui.campoPeso = function (depois, rotulo) {
     const est = ui.estado, u = est.config.unidade, L = C.estado.limitesPeso(u);
-    const exemplo = u === 'lb' ? 'Peso em lb (ex.: 160)' : 'Peso em kg (ex.: 72,5)';
+    const exemplo = u === 'lb' ? 'ex.: 160 lb' : 'ex.: 72,5 kg';
     const campo = h('input', { class: 'entrada', type: 'text', inputmode: 'decimal', placeholder: exemplo, 'data-t': 'peso', value: est.perfil.peso ? String(C.estado.pesoNaUnidade(est.perfil.peso, u)).replace('.', ',') : '' });
-    return h('div', { class: 'linha-campo' }, campo,
+    const linha = h('div', { class: 'linha-campo' }, campo,
       h('button', { class: 'bt', 'data-t': 'salvar-peso', onclick: function () {
         const texto = campo.value.trim(), peso = C.estado.lerPeso(texto, u);
         if (texto && peso == null) { ui.avisar('Informe um peso entre ' + String(L[0]).replace('.', ',') + ' e ' + String(L[1]).replace('.', ',') + ' ' + u + '.'); return; }
@@ -5680,6 +5733,8 @@ Calistenia.fotosEquip = {"barras":"data:image/webp;base64,UklGRtgYAABXRUJQVlA4IM
         if (depois) depois();
         ui.avisar(peso == null ? 'Peso apagado: o app não estima mais as calorias.' : n ? 'Peso salvo. ' + n + ' treino(s) anteriores ganharam a estimativa.' : 'Peso salvo.');
       } }, 'Salvar'));
+    campo.setAttribute('aria-label', 'Peso');
+    return rotulo ? h('div', { class: 'campo' }, h('div', { class: 'rot' }, 'Peso'), linha) : linha;
   };
 
   // F47: backup por arquivo. A data do último backup só muda depois de o arquivo ser salvo (no iPhone, quando o
